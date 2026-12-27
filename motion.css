@@ -6,9 +6,9 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: #161210 center/cover no-repeat;
+  background: #161210;
 }
-.actionScene img {
+.actionScene :is(img, video) {
   height: 100%;
   object-fit: cover;
 }
@@ -49,10 +49,10 @@
   margin-bottom: 20px;
 }
 .hero .heroCopy p {
-  font-size: clamp(17px, 1.4vw, 25px);
+  font-size: clamp(17px, 1.4vw, 24px);
   line-height: 1.44;
   margin: 0;
-  text-shadow: 0 1px 5px #000;
+  text-shadow: 0 1px 6px #0008;
 }
 .hero .heroCopy .actions {
   gap: 18px;
@@ -70,10 +70,10 @@
     linear-gradient(0deg, #0c0808b5, transparent 46%, #0007);
 }
 .reading {
-  --detail: #ffb57d;
+  --detail: #ffbc87;
   --line: #fff5;
   color: #fff;
-  background: linear-gradient(90deg, #0c0808a8, #0c0808bc 50%, #0c0808c9);
+  background: linear-gradient(90deg, #0c0808cc, #0c0808be 50%, #0c0808c9);
   text-shadow: 0 1px 4px #0007;
 }
 
@@ -85,24 +85,13 @@
   border-radius: 0;
   border-left: 3px solid var(--shine);
 }
-@media (hover: hover) and (pointer: fine) {
-  .reading
-    :is(
-      .practice b,
-      .result b,
-      .pendingProgram .large,
-      .story span,
-      .story:hover strong,
-      .program summary small
-    ) {
-    color: var(--detail);
-    opacity: 1;
-  }
+.reading :is(.practice b, .result b, .pendingProgram .large, .story span, .program summary small) {
+  color: var(--detail);
+  opacity: 1;
 }
 @media (hover: hover) and (pointer: fine) {
   .reading .story:hover strong {
-    text-decoration: underline;
-    text-underline-offset: 5px;
+    color: var(--detail);
   }
 }
 .reading .program p,
@@ -180,7 +169,7 @@
     background: linear-gradient(#050506a6, transparent 22%, #080504ad 48%, #0c0808b5 95%);
   }
   .reading {
-    background: #0b0808bc;
+    background: #0b0808c9;
   }
 }
 @media (max-width: 700px) and (orientation: portrait) {
@@ -196,10 +185,10 @@
   content: '';
   position: absolute;
   inset: -28px;
-  background: var(--counter) center/cover;
+  background: url('motion/counter.webp') center/cover;
   filter: blur(16px) brightness(0.53);
 }
-.hero .actionScene img {
+.hero .actionScene :is(img, video) {
   position: absolute;
   right: 0;
   top: 50%;
@@ -231,12 +220,12 @@
     left: 23%;
     background-position: 22% center;
   }
-  [data-page='0'] #app > .actionScene img {
+  [data-page='0'] #app > .actionScene :is(img, video) {
     object-position: 22% center;
   }
 }
 @media (max-width: 850px) {
-  .hero .actionScene img {
+  .hero .actionScene :is(img, video) {
     width: 100%;
     height: min(75%, 82vw);
     top: 0;
@@ -253,12 +242,12 @@
   [data-page='0'] .actionScene {
     background-position: 19% center;
   }
-  [data-page='0'] .actionScene img {
+  [data-page='0'] .actionScene :is(img, video) {
     object-position: 19% center;
   }
 }
 @media (max-width: 700px) and (orientation: portrait) {
-  .hero .actionScene img {
+  .hero .actionScene :is(img, video) {
     height: 72vw;
     top: calc(var(--bar) * 0.5);
     mask-image: linear-gradient(transparent, #000 16%, #000 71%, transparent);
@@ -324,6 +313,8 @@ footer .wrap {
   gap: 11px;
 }
 .holidayGift {
+  --control-edge: #ffdfa8cc;
+  padding: 9px 16px;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -341,8 +332,6 @@ footer .wrap {
 @media (hover: hover) and (pointer: fine) {
   .holidayGift:hover {
     color: white;
-    text-decoration: underline;
-    text-underline-offset: 5px;
   }
 }
 .snowfall {
@@ -435,7 +424,7 @@ footer .wrap {
 /* Course previews */
 .lessonBlock,
 .samples {
-  background: #f6f3ef;
+  background: var(--cream);
 }
 .reading :is(.lessonBlock, .samples) {
   background: #10090528;
@@ -519,7 +508,7 @@ footer .wrap {
 .sampleChoices button {
   font-size: 15px;
   font-weight: 750;
-  border: 1px solid #18131140;
+  border: 1px solid var(--control-edge);
   padding: 10px 18px;
   border-radius: 32px;
 }
@@ -658,7 +647,7 @@ footer .wrap {
 .sampleLinks {
   display: flex;
   align-items: flex-start;
-  gap: 8px 20px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 .sampleRow .pages,
@@ -668,8 +657,10 @@ footer .wrap {
   cursor: zoom-in;
 }
 .sampleLinks .link {
-  white-space: nowrap;
-  gap: 9px;
+  min-height: 44px;
+  padding-inline: 14px;
+  flex: 1 1 130px;
+  max-width: 180px;
 }
 .sampleRow .pages,
 .sampleRow .solo {
@@ -690,6 +681,11 @@ footer .wrap {
   .sampleLinks {
     flex-direction: column;
   }
+  .sampleLinks .link {
+    flex: none;
+    width: 100%;
+    min-width: min(150px, 100%);
+  }
 }
 @media (max-width: 600px) {
   .sampleCopy {
@@ -699,10 +695,10 @@ footer .wrap {
     overflow-wrap: anywhere;
   }
   .sampleLinks {
-    gap: 6px;
+    gap: 8px;
   }
   .sampleLinks .link {
-    min-height: 34px;
+    padding-inline: 8px;
   }
 }
 @media (max-width: 359px) {
@@ -727,7 +723,7 @@ footer .wrap {
   .hero .heroCopy {
     max-width: 60vw;
   }
-  .hero .actionScene img {
+  .hero .actionScene :is(img, video) {
     width: 78%;
     height: 100%;
     mask-image: linear-gradient(90deg, transparent, #000 64%);
@@ -738,5 +734,203 @@ footer .wrap {
   }
   .festive {
     width: 43vw;
+  }
+}
+
+.actionScene picture {
+  display: contents;
+}
+.actionScene video {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.32s ease;
+  pointer-events: none;
+}
+.hero .actionScene video {
+  left: auto;
+  bottom: auto;
+}
+.actionScene.playing video {
+  opacity: 1;
+}
+.actionScene.playing img {
+  visibility: hidden;
+  transition: visibility 0s 0.33s;
+}
+.hero.still .snowfall i {
+  animation-play-state: paused;
+}
+.hero .intro h1 {
+  letter-spacing: -0.035em;
+}
+.hero .heroCopy p {
+  letter-spacing: -0.018em;
+  text-wrap: pretty;
+}
+.hero .heroCopy {
+  width: 100%;
+}
+.heroInfo {
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.hero .tag a {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 13px;
+  min-height: 40px;
+}
+.reading :is(.program p, .case p, .castText p, .castText li) {
+  color: #f4f0ec;
+}
+.reading .program .large,
+.reading .case .large {
+  color: white;
+}
+.reading .program .result {
+  border-radius: 0 10px 10px 0;
+  background: #100c0b80;
+}
+.reading .program small {
+  font-size: 0.72em;
+  letter-spacing: 0.02em;
+}
+.reading .program .expandAll {
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+.reading .block {
+  padding-block: clamp(56px, 6.4vw, 112px);
+}
+.reading .case {
+  align-items: start;
+}
+.reading .case p:first-child {
+  margin-top: 0;
+}
+.reading .case summary {
+  font-weight: 650;
+}
+.reading .lessonList summary {
+  line-height: 1.32;
+}
+.reading .story span {
+  font-size: 14px;
+  font-weight: 650;
+}
+.reading .samples .heading span {
+  opacity: 1;
+  color: #e8e2de;
+}
+.reading .dark {
+  background: #08060638;
+}
+.reading .partners h2 {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.reading .partners p.large {
+  font-size: clamp(18px, 1.6vw, 30px);
+}
+.reading .doc,
+.reading .story strong,
+.reading .heading h2 {
+  text-wrap: balance;
+}
+.sampleChoices button {
+  text-align: center;
+}
+.samples .sampleCopy p {
+  max-width: 38ch;
+}
+.samples .sampleCopy h3 {
+  letter-spacing: -0.02em;
+}
+.sampleRow .sampleLinks .link {
+  line-height: 1.35;
+}
+.castText strong {
+  display: block;
+  max-width: 52ch;
+}
+.castText h3 {
+  margin: 10px 0 12px;
+}
+.castText li {
+  padding-left: 6px;
+}
+.castText p {
+  margin-block: 14px;
+}
+.castItem .castText {
+  min-width: 0;
+}
+.castItem img {
+  background: #e5dfd8;
+}
+@media (min-width: 851px) and (max-width: 1060px) {
+  .hero .heroCopy {
+    max-width: 46vw;
+  }
+  .hero .heroCopy p {
+    font-size: 17px;
+  }
+}
+@media (min-width: 851px) {
+  .hero:not(.courseHero) .heroInner {
+    min-height: clamp(660px, 96svh, 1130px);
+  }
+  .hero .intro h1 {
+    line-height: 1.07;
+  }
+}
+@media (max-width: 700px), (max-height: 500px) and (max-width: 950px) {
+  .hero .actionScene::before {
+    background-image: url('motion/counter-small.webp');
+  }
+}
+@media (max-width: 760px) {
+  .hero .intro h1 {
+    line-height: 1.085;
+  }
+  .hero .heroCopy p {
+    line-height: 1.5;
+  }
+  .hero .heroCopy .actions {
+    margin-top: 24px;
+  }
+  .hero .holidayGift {
+    min-height: 40px;
+    margin-top: 10px;
+  }
+  .castText p,
+  .castText li {
+    line-height: 1.56;
+  }
+  .sampleChoices button {
+    min-height: 44px;
+  }
+  .reading .program summary {
+    font-size: clamp(17px, 4.7vw, 20px);
+  }
+  .reading .partners h2 {
+    font-size: clamp(32px, 8.5vw, 50px);
+  }
+  .reading .program .expandAll {
+    margin-bottom: 10px;
+  }
+  .reading .block {
+    padding-block: 54px;
+  }
+}
+@media (max-width: 600px) {
+  .sampleCopy p {
+    font-size: clamp(13px, 3.55vw, 16px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .actionScene video {
+    display: none;
   }
 }

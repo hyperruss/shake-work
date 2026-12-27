@@ -227,7 +227,7 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  color: #81776d;
+  color: #6d645b;
   font-size: 3cqw;
 }
 .spread {
@@ -307,13 +307,22 @@
   font-size: 15px;
   cursor: pointer;
 }
-.watchMenu a {
-  padding: 10px 0;
-  border-bottom: 2px solid transparent;
-  color: #69635f;
+.watchMenu,
+.watchFoot {
+  gap: 10px;
 }
-.watchMenu a[aria-current] {
-  color: #1d1a16;
+.watchMenu a,
+.watchFoot button {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 16px;
+  font-size: 15px;
+  font-weight: 750;
+}
+.watchMenu a[aria-current],
+.watchFoot button[aria-pressed='true'] {
+  color: var(--contrast);
+  background: var(--accent);
   border-color: var(--accent);
 }
 .watchTop a.downloadBook {
@@ -356,19 +365,7 @@
 }
 .watchFoot {
   justify-content: center;
-  gap: 25px;
   margin-top: 34px;
-}
-.watchFoot button {
-  font-size: 15px;
-  font-weight: 750;
-  padding-bottom: 4px;
-  border-bottom: 2px solid transparent;
-  color: #67615d;
-}
-.watchFoot button[aria-pressed='true'] {
-  border-color: var(--accent);
-  color: #171513;
 }
 .printTip {
   font-size: 14px;
@@ -412,7 +409,6 @@
   }
   .watchMenu {
     order: 3;
-    gap: 22px;
     justify-content: start;
     width: 100%;
   }
@@ -430,9 +426,10 @@
     margin: 22px 0 28px;
   }
   .watchFoot {
-    gap: 14px;
+    gap: 8px;
   }
   .watchFoot button {
+    padding-inline: 9px;
     font-size: 13px;
   }
   .solo {
@@ -506,9 +503,6 @@
 html:has(.previewPage) {
   scroll-padding-top: 0;
 }
-.watchFoot button {
-  min-height: 40px;
-}
 #spread {
   scroll-margin-top: 16px;
 }
@@ -526,5 +520,45 @@ html:has(.previewPage) {
   }
   .watchTop a.downloadBook {
     padding: 11px 12px;
+  }
+}
+
+.watchTools button {
+  min-height: 44px;
+  text-align: center;
+}
+.watchTop .downloadBook {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.watchRow h1 {
+  margin: 0;
+  text-wrap: balance;
+}
+.watchTools button {
+  transition: background-color 0.15s ease-out;
+}
+.watchRow .watchTools {
+  flex-shrink: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .watchTools button[aria-pressed='false']:hover {
+    background: #ebe7e1;
+  }
+  .watchTop .downloadBook:hover {
+    background: var(--accent);
+    color: var(--contrast);
+  }
+}
+@media (max-width: 420px) {
+  .watchTop {
+    gap: 6px;
+  }
+  .watchTop .logo {
+    font-size: 22px;
+  }
+  .watchFoot button {
+    font-size: 13px;
   }
 }

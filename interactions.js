@@ -1,76 +1,64 @@
+import { courses, reviewSamples, articles, stories, docs } from './content.js';
+import {
+  cabinet,
+  action,
+  ext,
+  url,
+  price,
+  hours,
+  sections,
+  round,
+  pageContext,
+  reviewLabel,
+  reviewMarkup,
+} from './src/shared.js';
+import { attachForms, titles, form, choose } from './src/forms.js';
+import { samplePair } from './src/samples.js';
+import { attachScene } from './src/scene.js';
+const $ = (s) => document.querySelector(s),
+  $$ = (s) => [...document.querySelectorAll(s)];
+
+const { course, page, isCourse, home, links, selected } = pageContext(
+  Number(document.documentElement.dataset.page),
+);
 const panel = $('#panel');
-
-// Для узких экранов и слабых соединений используем компактную версию.
-const compactScene = matchMedia('(max-width: 700px), (max-height: 500px) and (max-width: 950px)');
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const frame = $('.actionScene img');
-function updateScene() {
-  const compact = compactScene.matches || navigator.connection?.saveData;
-  const file = 'motion/' + sceneName + (compact ? '-small' : '');
-  const poster = file + '.webp';
-  const scene = frame.parentElement;
-  scene.style.backgroundImage = `url("${poster}")`;
-  if (!isCourse) scene.style.setProperty('--counter', `url("${poster}")`);
-  frame.onerror = () => {
-    if (frame.getAttribute('src') !== poster) frame.src = poster;
-  };
-  frame.src = reduceMotion.matches ? poster : file + '.gif';
+attachScene();
+const edit = attachForms(panel, show);
+function chooseSample(n) {
+  $$('[data-sample]').forEach((button) =>
+    button.setAttribute('aria-pressed', String(Number(button.dataset.sample) === n)),
+  );
+  $('#sampleSet').innerHTML = samplePair(n);
 }
-compactScene.addEventListener('change', updateScene);
-reduceMotion.addEventListener('change', updateScene);
-updateScene();
-$('.sampleChoices')?.addEventListener('click', (e) => {
-  const button = e.target.closest('[data-sample]');
-  if (!button) return;
-  $$('[data-sample]').forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
-  $('#sampleSet').innerHTML = samplePair(Number(button.dataset.sample));
-});
-if (isCourse) $$('.logo').forEach((el) => (el.href = home));
-
+if (!isCourse) {
+  const requested = new URLSearchParams(location.search).get('course');
+  const index = courses.findIndex((item) => item.id === requested);
+  if (index >= 0 || location.protocol === 'file:') chooseSample(Math.max(0, index));
+  $('.sampleChoices').addEventListener('click', (event) => {
+    const button = event.target.closest('[data-sample]');
+    if (button && button.getAttribute('aria-pressed') !== 'true')
+      chooseSample(Number(button.dataset.sample));
+  });
+} else if (location.protocol === 'file:') chooseSample(selected);
 let reviewNo = 0;
-const dateFmt = new Intl.DateTimeFormat('ru-RU', {
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-  timeZone: 'UTC',
-});
-const reviewLabel = ([date, n]) =>
-  `<strong class="quoteSample">${courses[n].name} · <time datetime="${date}">${dateFmt.format(new Date(date))}</time></strong>`;
 function showReview(step = 0) {
   if (!$('#quote')) return;
   const size = reviewSamples.length;
   reviewNo = (reviewNo + step + size) % size;
   const entry = reviewSamples[reviewNo];
-  $('#quote').innerHTML = reviewLabel(entry) + `<blockquote>«${entry[2]}»</blockquote>`;
+  $('#quote').innerHTML = reviewMarkup(entry);
   $('#reviewIndex').textContent = reviewNo + 1 + ' / ' + size;
 }
-showReview();
+
+let solid;
 function onScroll() {
-  $('header').classList.toggle('solid', scrollY > 35);
+  const scrolled = scrollY > 35;
+  if (solid === scrolled) return;
+  solid = scrolled;
+  $('header').classList.toggle('solid', solid);
 }
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
-const titles = {
-  signup: 'Запись на курс',
-  review: 'Оставить отзыв',
-  question: 'Задать вопрос',
-  partner: 'Предложить сотрудничество',
-};
-const choose = (n, field = 'course', activeOnly = false) =>
-  `<label>Курс<select name="${field}">${courses.map((c, i) => (activeOnly && c.pending ? '' : `<option value="${i}" ${n === i ? 'selected' : ''}>${c.title}${c.pending ? ' · Скоро будет' : ''}</option>`)).join('')}</select></label>`;
-function form(key, n) {
-  const review = key === 'review',
-    signup = key === 'signup',
-    partner = key === 'partner';
-  return `<form id="request" data-kind="${key}">
- ${partner ? '<label>Заведение<input name="company" autocomplete="organization" maxlength="120" required placeholder="Название и город"></label>' : choose(n, 'course', signup || review)}
- <label>Имя<input name="first" autocomplete="given-name" required minlength="2" maxlength="80" placeholder="Как к вам обращаться"></label>
- ${!review ? '<label>Телефон или Telegram<input name="contact" required minlength="5" maxlength="60" autocapitalize="off" spellcheck="false" placeholder="+7 или @username"></label>' : ''}
- ${signup ? '<label>Удобное время<select name="time"><option>Будни днём</option><option>Будни вечером</option><option>Выходные</option><option>Любое время</option></select></label>' : ''}
- <label>${review ? 'Текст отзыва' : partner ? 'Ваше предложение' : signup ? 'Комментарий' : 'Вопрос'}<textarea maxlength="1500" name="note" ${signup ? '' : 'required'} placeholder="${signup ? 'Что важно учесть при подборе группы?' : 'Напишите несколько слов'}"></textarea></label>
- <p class="notice">На следующем шаге скопируйте текст и отправьте его координатору в Telegram.</p><button class="primary" type="submit">Подготовить ${review ? 'отзыв' : signup ? 'заявку' : 'сообщение'} ${icon('arrow')}</button>
- </form>`;
-}
 function show(title, html, variant = '') {
   panel.className = variant;
   panel.innerHTML = `<div class="panelBar">${round('close', 'Закрыть', 'close', 'close')}</div><div class="inside"><h2 id="modal-title">${title}</h2>${html}</div>`;
@@ -85,7 +73,7 @@ function openView(target) {
     c = courses[n];
 
   if (titles[kind]) {
-    show(titles[kind], form(kind, n));
+    show(kind === 'question' && c.pending ? 'Узнать о старте' : titles[kind], form(kind, n));
     if (kind === 'question' && c.pending)
       $('textarea[name="note"]').value = 'Сообщите, пожалуйста, когда начнётся набор на курс.';
     return;
@@ -116,13 +104,13 @@ function openView(target) {
     return show(
       article ? data[2] : data[1],
       (article ? data[3].map(([t, d]) => `<h3>${t}</h3><p>${d}</p>`).join('') : `<p>${data[2]}</p>`) +
-        `<a class="link" href="${isCourse ? '#program' : url(n)}">Программа курса ${icon('up')}</a>`,
+        `<a class="link" href="${isCourse ? '#program' : url(n) + '#program'}">Программа курса</a>`,
     );
   }
   if (kind === 'archive')
     return show(
       'Отзывы участников',
-      `<div class="switches">${['Все', '2026', '2025'].map((year, i) => `<button data-period="${i ? year : ''}" aria-pressed="${!i}">${year}</button>`).join('')}</div>${reviewSamples.map((item) => `<article class="reviewCard" data-year="${item[0].slice(0, 4)}">${reviewLabel(item)}<p>${item[2]}</p></article>`).join('')}`,
+      `<div class="switches">${['Все', ...new Set(reviewSamples.map(([date]) => date.slice(0, 4)))].map((year, i) => `<button data-period="${i ? year : ''}" aria-pressed="${!i}">${year}</button>`).join('')}</div>${reviewSamples.map((item) => `<article class="reviewCard" data-year="${item[0].slice(0, 4)}">${reviewLabel(item)}<p>${item[2]}</p></article>`).join('')}`,
     );
 
   if (kind === 'doc') {
@@ -167,61 +155,16 @@ panel.addEventListener('change', (e) => {
     panel.querySelector('[name="pay"]').focus({ preventScroll: true });
   }
 });
-let lastForm = null;
+
 panel.addEventListener('close', () => {
   if (panel.open) return;
   panel.replaceChildren();
-  lastForm = null;
 });
 panel.addEventListener('click', (e) => {
-  if (e.target === panel) panel.close();
-});
-panel.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const form = e.target,
-    fields = Object.fromEntries(new FormData(form)),
-    kind = form.dataset.kind;
-  for (let el of form.querySelectorAll('[required]')) {
-    const value = el.value.trim();
-    let bad =
-      !value ||
-      value.length < el.minLength ||
-      (el.name === 'contact' &&
-        !(
-          /^@[a-zA-Z0-9_]{4,32}$/.test(el.value.trim()) ||
-          (/^[+0-9() -]+$/.test(el.value) && /^\d{7,15}$/.test(el.value.replace(/\D/g, '')))
-        ));
-    if (bad) {
-      el.setCustomValidity(el.name === 'contact' ? 'Введите телефон или @username' : 'Заполните поле');
-      el.reportValidity();
-      el.oninput = () => el.setCustomValidity('');
-      return;
-    }
-  }
-  for (const key of Object.keys(fields)) fields[key] = fields[key].trim();
-  lastForm = { fields, kind, title: $('#modal-title').textContent };
-  let lines = [
-    titles[kind],
-    fields.company ? 'Заведение — ' + fields.company : 'Курс — ' + courses[fields.course].title,
-    'Имя — ' + fields.first,
-    fields.contact && 'Связь — ' + fields.contact,
-    fields.time && 'Удобное время — ' + fields.time,
-    fields.note,
-  ]
-    .filter(Boolean)
-    .join('\n');
-  show(
-    'Текст готов',
-    `<p>Скопируйте текст и отправьте его в чате с ботом академии.</p><textarea id="draft" aria-label="Ваш текст" rows="8"></textarea><div class="actions">${action('Скопировать', 'copy', 'primary', '')}${ext(bot, 'Бот академии')}</div><a class="link file" download="shake-work.txt">Скачать текст ${icon('arrow')}</a>${action('Изменить данные', 'edit', 'link')}`,
-  );
-  $('#draft').value = lines;
-  const refresh = () =>
-    ($('.file').href = 'data:text/plain;charset=utf-8,' + encodeURIComponent($('#draft').value));
-  refresh();
-  $('#draft').oninput = () => {
-    refresh();
-    $('[data-open="copy"]').textContent = 'Скопировать';
-  };
+  if (e.target !== panel) return;
+  const r = panel.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+    panel.close();
 });
 function dropdown(button) {
   $$('.group button').forEach((el) =>
@@ -235,16 +178,19 @@ document.addEventListener('click', async (e) => {
   const button = e.target.closest('button'),
     link = e.target.closest('a');
   dropdown(e.target.closest('.group>button'));
-  if (link && panel.open && !link.target && !link.download) panel.close();
+  if (link && panel.open && !link.target && !link.download) {
+    panel.close();
+    if (link.getAttribute('href').startsWith('#')) {
+      const target = document.getElementById(link.hash.slice(1));
+      if (target) {
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      }
+    }
+  }
   if (!button) return;
   const { open, cmd } = button.dataset;
-  if (open === 'edit' && lastForm) {
-    const { kind, title, fields } = lastForm;
-    show(title, form(kind, Number(fields.course)));
-    for (const [key, value] of Object.entries(fields))
-      $('#request').elements.namedItem(key).value = value;
-    return;
-  }
+  if (open === 'edit') return edit();
   if (open === 'copy') {
     const box = $('#draft');
     box.select();

@@ -1,12 +1,13 @@
-const seals = ['Бармен-профессионал', 'Официант-специалист', 'Повар', 'Хостес'];
+import { courses } from './content.js';
+const seals = courses.map((c) => c.title);
 const brandBook = '<span class="bBrand">Шейк<b>&amp;</b>Ворк</span>';
 const fileFor = (n, gift) => 'booklets/orange-' + courses[n].id + (gift ? '-gift' : '') + '.pdf';
 // Браузеры могут игнорировать download между локальными файлами.
-function pdfLink(n, gift, className, arrow) {
-  const local = location.protocol === 'file:';
+function pdfLink(n, gift, className) {
+  const local = typeof location !== 'undefined' && location.protocol === 'file:';
   const attrs = local ? 'target="_blank" rel="noopener"' : 'download';
   const label = local ? 'Открыть PDF' : 'Скачать PDF';
-  return `<a class="${className}" href="${fileFor(n, gift)}" ${attrs}>${label} ${local ? '↗' : arrow}</a>`;
+  return `<a class="${className}" href="${fileFor(n, gift)}" ${attrs}>${label}</a>`;
 }
 const viewFor = (n, gift) => (gift ? 'gift' : 'certificate') + '.html?course=' + courses[n].id;
 const bookCopy = [
@@ -109,3 +110,5 @@ function leaf(n, gift, side) {
 }
 const outside = (n, g) => `<div class="spread">${leaf(n, g, 'back')}${leaf(n, g, 'front')}</div>`;
 const inside = (n, g) => `<div class="spread">${leaf(n, g, 'left')}${leaf(n, g, 'right')}</div>`;
+
+export { fileFor, viewFor, pdfLink, leaf, inside, outside };

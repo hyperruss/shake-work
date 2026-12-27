@@ -19,16 +19,6 @@
   text-align: center;
   margin-top: 5px;
 }
-.story {
-  border-top: 1px solid var(--line);
-  padding-bottom: 18px;
-}
-@media (hover: hover) and (pointer: fine) {
-  .story:hover strong,
-  .story:hover span {
-    color: var(--accent);
-  }
-}
 .program .practice {
   font-size: 16px;
   margin-bottom: 16px;
@@ -43,7 +33,7 @@
   font-size: 16px;
   background: var(--paper);
   padding: 16px 20px;
-  border-radius: 12px;
+  border-radius: var(--radius);
 }
 .case {
   padding-top: 42px;
@@ -76,7 +66,7 @@
   margin-top: 54px;
 }
 #reviews .actions {
-  gap: 20px;
+  gap: 12px;
   flex-wrap: wrap;
   margin-top: 24px;
 }
@@ -108,7 +98,8 @@
 }
 .switches button {
   padding: 9px 16px;
-  border: 1px solid #ccc;
+  border: 1px solid var(--control-edge);
+  min-height: 44px;
   border-radius: 30px;
   font-weight: 700;
   font-size: 14px;
@@ -135,16 +126,13 @@
   .reviewCard,
   .program .practice,
   .program .result {
-    font-size: 15px;
+    font-size: clamp(15px, 1.1vw, 17px);
   }
   .switches {
     gap: 8px;
   }
   .switches button {
     font-size: 12px;
-  }
-  .story {
-    padding: 0;
   }
   .story span {
     display: block;
@@ -174,12 +162,12 @@ header .logo {
 #courses .poster {
   align-items: flex-start;
   justify-content: flex-start;
-  background: #f4f3f1;
+  background: var(--card);
   color: #171514;
-  padding: 26px 23px;
+  padding: clamp(20px, 1.9vw, 32px);
   gap: 14px;
   min-height: 0;
-  border-radius: 12px;
+  border-radius: var(--radius);
 }
 #courses .poster strong {
   font: 600 clamp(32px, 3vw, 54px)/1.1 Oswald;
@@ -187,12 +175,12 @@ header .logo {
   letter-spacing: -0.03em;
 }
 #courses .poster span {
-  font-size: 15px;
+  font-size: clamp(15px, 1.1vw, 17px);
   line-height: 1.55;
 }
 #courses .poster b {
   margin-top: auto;
-  font-size: 13px;
+  font-size: clamp(13px, 0.96vw, 16px);
   border-top: 1px solid #0002;
   padding-top: 16px;
   width: 100%;
@@ -237,5 +225,34 @@ header .logo {
   }
   .hero.courseHero .intro h1 {
     font-size: 15.5vw;
+  }
+}
+
+#courses .poster {
+  gap: 18px;
+}
+#courses .poster span {
+  color: #49433f;
+  text-wrap: pretty;
+}
+#courses .poster b {
+  line-height: 1.45;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+#courses .poster:focus-visible {
+  background: #ffe5d4;
+}
+@media (hover: hover) and (pointer: fine) {
+  #courses .poster:hover span {
+    color: inherit;
+  }
+}
+@media (max-width: 760px) {
+  #courses .poster {
+    gap: 12px;
+  }
+  #courses .poster b {
+    padding-top: 12px;
   }
 }

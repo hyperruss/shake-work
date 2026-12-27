@@ -1,0 +1,17 @@
+{
+  "name": "shake-work",
+  "private": true,
+  "scripts": {
+    "build": "node src/build.mjs",
+    "test": "node --test src/check.test.mjs",
+    "export": "node src/build.mjs --export",
+    "dev": "node src/watch.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "type": "module"
+}
