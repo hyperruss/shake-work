@@ -1,0 +1,530 @@
+.folio {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 148.5/210;
+  --cream: #fff5e3;
+  --orange: #ff7026;
+  --deep: #ba4205;
+  --paper: #fff1df;
+  --bright: #ff7726;
+  --ink: #1d1b19;
+  --orangeInk: var(--ink);
+  color: var(--ink);
+  font-family: Manrope, sans-serif;
+  line-height: 1.35;
+  letter-spacing: normal;
+  font-weight: 500;
+  isolation: isolate;
+  text-align: left;
+}
+.leaf {
+  position: absolute;
+  inset: 0;
+  padding: 7cqw 7.8cqw;
+  overflow: hidden;
+  background: #fffdfa;
+  font-size: 3.26cqw;
+}
+.bHead,
+.bBase,
+.bBottom,
+.bSign {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.bHead {
+  height: 9.5cqw;
+}
+.bHead > span:last-child {
+  font-size: 2.55cqw;
+  text-align: right;
+  font-weight: 650;
+}
+.bBrand {
+  font:
+    650 6.7cqw/1 Oswald,
+    sans-serif;
+  letter-spacing: -0.043em;
+  white-space: nowrap;
+}
+.bBrand b {
+  color: var(--deep);
+}
+.front .bBrand b {
+  color: var(--bright);
+}
+.front .leaf {
+  background: radial-gradient(ellipse at 51% 59%, #513428, transparent 58%), #1d1b1a;
+  color: var(--cream);
+}
+.front .burst {
+  fill: var(--orange);
+}
+.front .bPicture {
+  position: absolute;
+  left: 12%;
+  width: 76%;
+  top: 28.2%;
+}
+.bCoverType {
+  font: 750 3.28cqw/1 Manrope;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--bright);
+  margin-top: 7cqw;
+}
+.bTitle {
+  font:
+    850 8.9cqw/1.12 Unbounded,
+    sans-serif;
+  letter-spacing: -0.066em;
+  margin-top: 1.6cqw;
+  text-transform: uppercase;
+}
+.bBase,
+.bBottom {
+  position: absolute;
+  left: 7.8%;
+  right: 7.8%;
+  bottom: 5.2%;
+  border-top: 0.25cqw solid currentColor;
+  padding-top: 3.6cqw;
+}
+.bBase {
+  align-items: flex-end;
+}
+.bBase div {
+  font: 600 10.1cqw/1.05 Oswald;
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+}
+.bBase span {
+  font-size: 3.2cqw;
+  font-weight: 650;
+}
+.back .leaf,
+.isGift.front .leaf {
+  background: var(--orange);
+  color: var(--orangeInk);
+}
+.back .bBrand b,
+.isGift.front .bBrand b,
+.isGift .bCoverType {
+  color: var(--cream);
+}
+.isGift .burst {
+  fill: var(--ink);
+}
+.isGift .bCoverType {
+  font-weight: 850;
+  font-size: 3.75cqw;
+  color: inherit;
+}
+.bMotto {
+  font: 650 12.1cqw/1.08 Oswald;
+  text-transform: uppercase;
+  letter-spacing: -0.037em;
+  margin: 24cqw 0 7cqw;
+}
+.bQuote,
+.bText {
+  font-size: 3.9cqw;
+  line-height: 1.43;
+  font-weight: 550;
+}
+.bQuote {
+  font-size: 4.3cqw;
+}
+.bBottom {
+  font-size: 2.95cqw;
+  font-weight: 700;
+  gap: 4cqw;
+  padding-top: 3cqw;
+}
+.bBottom i {
+  display: block;
+  width: 27%;
+  border-bottom: 0.18cqw solid;
+  margin-top: 1cqw;
+}
+.left .leaf {
+  background: var(--paper);
+}
+.bKicker {
+  height: 9.5cqw;
+  display: flex;
+  align-items: center;
+  font-size: 3.15cqw;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+.bSub {
+  font: 650 8.7cqw/1.11 Oswald;
+  text-transform: uppercase;
+  letter-spacing: -0.032em;
+  margin: 7.3cqw 0 4cqw;
+  color: var(--deep);
+}
+.right.isGift .bSub {
+  font-size: 6.25cqw;
+}
+.bTopics {
+  margin-top: 6cqw;
+}
+.bTopics > div {
+  display: flex;
+  align-items: center;
+  gap: 3.4cqw;
+  height: 10cqw;
+  font-size: 3.45cqw;
+  font-weight: 650;
+  border-top: 0.2cqw solid #2319114a;
+}
+.bTopics b {
+  font: 550 3.6cqw Oswald;
+  color: var(--deep);
+}
+.bWish {
+  margin-top: 10cqw;
+  font: 600 5cqw Oswald;
+}
+.bRule {
+  font-size: 2.98cqw;
+  border-top: 0.22cqw solid #37312b;
+  font-weight: 600;
+  line-height: 1.55;
+}
+.left .bRule {
+  margin-top: 12cqw;
+}
+.bNames {
+  position: absolute;
+  left: 7.8%;
+  right: 7.8%;
+  top: 43.1%;
+  display: grid;
+  gap: 8.4cqw;
+}
+.bSign {
+  position: absolute;
+  left: 7.8%;
+  right: 7.8%;
+  bottom: 15%;
+  align-items: end;
+}
+.bSign > div:first-child {
+  width: 63%;
+  display: grid;
+  gap: 7cqw;
+}
+.bSeal {
+  width: 21cqw;
+  height: 21cqw;
+  border: 0.3cqw dashed #ac9f94;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #81776d;
+  font-size: 3cqw;
+}
+.spread {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  position: relative;
+}
+@media screen {
+  .spread,
+  .solo > .folio {
+    box-shadow:
+      0 2px 2px #19110929,
+      0 6px 0 -3px #fffdf7,
+      0 9px 0 -5px #cdc6b9,
+      0 18px 34px -9px #2b190e38;
+  }
+  .spread:after,
+  .solo > .folio:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      transparent 45%,
+      #22180519 49.6%,
+      #22180536 50%,
+      #22180511 51%,
+      transparent 55%
+    );
+  }
+  .solo > .folio:after {
+    background: linear-gradient(
+      90deg,
+      #18130f39,
+      transparent 1.4%,
+      #ffffff15 2.4%,
+      #14131024 3%,
+      transparent 4.5%
+    );
+  }
+}
+.previewPage {
+  background: #eae7e2;
+  min-height: 100vh;
+  color: #201c18;
+  --pad: clamp(18px, 4vw, 85px);
+  font: 500 16px Manrope;
+}
+.watch {
+  max-width: 1800px;
+  margin: auto;
+  padding: 0 var(--pad) 38px;
+}
+.watchTop,
+.watchTools,
+.watchRow,
+.watchMenu,
+.watchFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.watchTop {
+  min-height: 87px;
+  border-bottom: 1px solid #251e1a36;
+}
+.watchTop .logo {
+  font-size: 30px;
+}
+.watchMenu a,
+.watchTools a,
+.watchRow button {
+  font-weight: 750;
+  font-size: 15px;
+  cursor: pointer;
+}
+.watchMenu a {
+  padding: 10px 0;
+  border-bottom: 2px solid transparent;
+  color: #69635f;
+}
+.watchMenu a[aria-current] {
+  color: #1d1a16;
+  border-color: var(--accent);
+}
+.watchTop a.downloadBook {
+  background: #1b1917;
+  color: white;
+  padding: 13px 22px;
+  border-radius: 32px;
+  font-weight: 750;
+  font-size: 14px;
+}
+.watchRow {
+  margin: clamp(22px, 4vh, 52px) 0;
+}
+.watchRow h1 {
+  font-size: clamp(34px, 3.8vw, 72px);
+  line-height: 1.14;
+  letter-spacing: -0.038em;
+}
+.watchRow button {
+  padding: 11px 20px;
+  border-radius: 32px;
+}
+.watchTools {
+  gap: 2px;
+  background: #dcd8d2;
+  padding: 4px;
+  border-radius: 40px;
+}
+.watchRow [aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--contrast);
+}
+.showBooks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 4%;
+  align-items: center;
+  width: min(100%, 143vh);
+  margin: 0 auto;
+}
+.watchFoot {
+  justify-content: center;
+  gap: 25px;
+  margin-top: 34px;
+}
+.watchFoot button {
+  font-size: 15px;
+  font-weight: 750;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  color: #67615d;
+}
+.watchFoot button[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: #171513;
+}
+.printTip {
+  font-size: 14px;
+  max-width: none;
+  text-align: center;
+  margin: 20px auto 0;
+  color: #615b55;
+}
+.prints {
+  display: none;
+}
+@media (max-width: 980px) {
+  .watchRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .watchRow button {
+    font-size: 14px;
+  }
+  .watchTop .logo {
+    font-size: 23px;
+  }
+  .showBooks {
+    grid-template-columns: 1fr;
+    width: min(100%, 720px);
+    gap: 30px;
+  }
+  .solo {
+    width: min(65%, 340px);
+    margin: auto;
+  }
+  .watchFoot {
+    margin-top: 32px;
+  }
+}
+@media (max-width: 680px) {
+  .watchTop {
+    flex-wrap: wrap;
+    gap: 9px;
+    padding: 14px 0;
+  }
+  .watchMenu {
+    order: 3;
+    gap: 22px;
+    justify-content: start;
+    width: 100%;
+  }
+  .watchMenu a {
+    font-size: 14px;
+  }
+  .watchRow button {
+    padding: 10px 3vw;
+    font-size: clamp(11px, 3.35vw, 15px);
+  }
+  .watchTools {
+    width: 100%;
+  }
+  .watchRow {
+    margin: 22px 0 28px;
+  }
+  .watchFoot {
+    gap: 14px;
+  }
+  .watchFoot button {
+    font-size: 13px;
+  }
+  .solo {
+    width: 88%;
+  }
+  .watchTop a.downloadBook {
+    font-size: 13px;
+    padding: 10px 16px;
+  }
+  .showBooks .spread {
+    display: block;
+    box-shadow: none;
+  }
+  .showBooks .spread:after {
+    display: none;
+  }
+  .showBooks .folio {
+    box-shadow: 0 8px 17px #20171028;
+    margin: 0 auto 18px;
+    width: 94%;
+  }
+  .watchFoot {
+    margin: 0 0 22px;
+  }
+  .watchArea {
+    display: flex;
+    flex-direction: column;
+  }
+  .watchFoot {
+    order: -1;
+  }
+  .showBooks {
+    gap: 4px;
+  }
+}
+@page {
+  size: A4 landscape;
+  margin: 0;
+}
+@media print {
+  .watch {
+    display: none;
+  }
+  .previewPage {
+    background: white;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    margin: 0;
+  }
+  .prints {
+    display: block;
+  }
+  .prints .spread {
+    width: 297mm;
+    height: 209.95mm;
+    break-after: page;
+    break-inside: avoid;
+  }
+  .prints .spread:last-child {
+    break-after: auto;
+  }
+  .prints .folio {
+    height: 209.95mm;
+    aspect-ratio: auto;
+  }
+}
+
+.previewPage {
+  scroll-padding-top: 0;
+}
+html:has(.previewPage) {
+  scroll-padding-top: 0;
+}
+.watchFoot button {
+  min-height: 40px;
+}
+#spread {
+  scroll-margin-top: 16px;
+}
+@media (max-width: 359px) {
+  .watchTools {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-radius: 24px;
+  }
+  .watchRow button {
+    font-size: 13px;
+  }
+  .watchTop .logo {
+    font-size: 21px;
+  }
+  .watchTop a.downloadBook {
+    padding: 11px 12px;
+  }
+}

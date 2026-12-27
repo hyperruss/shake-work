@@ -1,0 +1,241 @@
+.logo {
+  display: block;
+  white-space: nowrap;
+  letter-spacing: -0.045em;
+  font:
+    600 clamp(29px, 2.38vw, 46px)/1.14 Oswald,
+    sans-serif;
+}
+.logo b {
+  color: var(--shine);
+  font-weight: 600;
+}
+.logo span {
+  display: block;
+  font: 750 9px/1.1 Manrope;
+  letter-spacing: 0.38em;
+  text-indent: 0.35em;
+  text-transform: uppercase;
+  text-align: center;
+  margin-top: 5px;
+}
+.story {
+  border-top: 1px solid var(--line);
+  padding-bottom: 18px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .story:hover strong,
+  .story:hover span {
+    color: var(--accent);
+  }
+}
+.program .practice {
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+.practice b,
+.result b {
+  display: block;
+  color: var(--accent);
+  margin-bottom: 5px;
+}
+.program .result {
+  font-size: 16px;
+  background: var(--paper);
+  padding: 16px 20px;
+  border-radius: 12px;
+}
+.case {
+  padding-top: 42px;
+  border-top: 1px solid #ffffff36;
+  margin-top: 52px;
+}
+.case summary {
+  font-size: 18px;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  gap: 12px;
+}
+.eyebrow svg {
+  color: var(--shine);
+  width: 34px;
+  height: 34px;
+}
+#school .large {
+  max-width: 35ch;
+}
+#school .subhead {
+  border-top: 1px solid #fff3;
+  padding-top: 50px;
+  margin-top: 54px;
+}
+#reviews .actions {
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+#reviews .actions button {
+  margin: 0;
+}
+#reviews .pager {
+  gap: 12px;
+}
+#quote blockquote {
+  font-size: clamp(21px, 1.65vw, 31px);
+}
+.quoteSample {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+.reviewCard {
+  border-top: 1px solid var(--line);
+  padding: 20px 0;
+}
+.reviewCard p {
+  margin-bottom: 0;
+}
+.switches {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+.switches button {
+  padding: 9px 16px;
+  border: 1px solid #ccc;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.switches button[aria-pressed='true'] {
+  color: var(--contrast);
+  background: var(--accent);
+  border-color: transparent;
+}
+@media (max-width: 760px) {
+  .logo {
+    font-size: 26px;
+  }
+  .logo span {
+    font-size: 7px;
+  }
+  .case {
+    margin-top: 30px;
+    padding-top: 26px;
+  }
+  .program summary {
+    font-size: 19px;
+  }
+  .reviewCard,
+  .program .practice,
+  .program .result {
+    font-size: 15px;
+  }
+  .switches {
+    gap: 8px;
+  }
+  .switches button {
+    font-size: 12px;
+  }
+  .story {
+    padding: 0;
+  }
+  .story span {
+    display: block;
+  }
+  .grid:has(.story) {
+    grid-template-columns: 1fr;
+  }
+  .story strong {
+    font-size: 21px;
+  }
+}
+@media (max-width: 360px) {
+  .logo {
+    font-size: 22px;
+  }
+  .logo span {
+    font-size: 6px;
+  }
+}
+header:not(.solid):not(:has([aria-expanded='true'])) {
+  background: linear-gradient(180deg, #100b0b91, transparent);
+}
+header .logo {
+  text-shadow: 0 1px 5px #0008;
+}
+
+#courses .poster {
+  align-items: flex-start;
+  justify-content: flex-start;
+  background: #f4f3f1;
+  color: #171514;
+  padding: 26px 23px;
+  gap: 14px;
+  min-height: 0;
+  border-radius: 12px;
+}
+#courses .poster strong {
+  font: 600 clamp(32px, 3vw, 54px)/1.1 Oswald;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+}
+#courses .poster span {
+  font-size: 15px;
+  line-height: 1.55;
+}
+#courses .poster b {
+  margin-top: auto;
+  font-size: 13px;
+  border-top: 1px solid #0002;
+  padding-top: 16px;
+  width: 100%;
+}
+@media (hover: hover) and (pointer: fine) {
+  #courses .poster:hover {
+    background: var(--accent);
+    color: var(--contrast);
+  }
+}
+.program .expandAll {
+  margin: 0 0 16px;
+}
+.program .theory {
+  margin-top: -14px;
+}
+.program details p {
+  line-height: 1.68;
+}
+.pendingProgram .large {
+  font-family: Oswald;
+  color: var(--accent);
+  font-size: 36px;
+}
+@media (min-width: 1000px) {
+  .program {
+    grid-template-columns: 2fr 3fr;
+    gap: 6vw;
+  }
+}
+@media (max-width: 700px) {
+  #courses .grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  #courses .poster {
+    padding: 21px;
+    gap: 10px;
+  }
+  .hero .heroCopy .primary {
+    font-size: 14px;
+  }
+  .hero.courseHero .intro h1 {
+    font-size: 15.5vw;
+  }
+}
